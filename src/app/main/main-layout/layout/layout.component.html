@@ -1,0 +1,16 @@
+@if(!isloggedIn){
+  <router-outlet />
+}
+@if(isloggedIn){
+  <div class="container-fluid">
+    <div class="row page-main">
+      <app-sidebar></app-sidebar>
+      <main class="content-right ms-sm-auto">
+      <app-header></app-header>
+      <router-outlet />
+      <app-footer></app-footer>
+      </main>
+     </div>
+  </div>    
+   
+ }

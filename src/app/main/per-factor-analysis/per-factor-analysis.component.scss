@@ -1,0 +1,49 @@
+::ng-deep mat-form-field {
+    width: 100%;
+}
+
+::ng-deep   mat-form-field .mat-mdc-text-field-wrapper.mdc-text-field {
+    background: #fff;
+    box-shadow: 0px 1px 3px 0px #606C800D;
+    border: 1px solid #6C757D80;
+    border-radius: 10px;
+    width: 100%;
+}
+::ng-deep.mdc-line-ripple::before, ::ng-deep.mdc-line-ripple::after{
+    display: none;
+}
+.map-wrapper {
+    max-width: calc(100% - 24px);
+    padding: 10px;
+    background: #fff;
+}
+
+::ng-deep.theme-btn {
+    background: #1a89de;
+    padding: 13px 30px;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 22px;
+    text-align: center;
+    color: #fff;
+    text-decoration: none;
+    border: 1px solid #1a89de;
+    cursor: pointer;
+}
+::ng-deep.theme-btn:hover {
+    background: #fff;
+    color: #1a89de;
+}
+
+::ng-deep.dashboard-btn  p {
+    margin: 12px 0 0 0;
+    font-size: 14px;
+    opacity: 0.7;
+}
+.map-filter {
+    display: flex;
+    align-items: start;
+    gap: 24px;
+    max-width: calc(100% - 24px);
+}

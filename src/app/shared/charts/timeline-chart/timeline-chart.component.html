@@ -1,0 +1,17 @@
+<!-- [view]="view"
+[scheme]="colorScheme" -->
+<ngx-charts-line-chart
+  [results]="multi"
+  [legend]="legend"
+  [showXAxisLabel]="showXAxisLabel"
+  [showYAxisLabel]="showYAxisLabel"
+  [xAxis]="xAxis"
+  [yAxis]="yAxis"
+  [xAxisLabel]="xLineAxisLabel"
+  [yAxisLabel]="yLineAxisLabel"
+  [timeline]="timeline"
+  (select)="onSelect($event)"
+  (activate)="onActivate($event)"
+  (deactivate)="onDeactivate($event)"
+  >
+</ngx-charts-line-chart>

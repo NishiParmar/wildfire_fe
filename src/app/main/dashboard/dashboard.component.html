@@ -1,0 +1,133 @@
+<div class="page-content">
+  <form [formGroup]="filterForm">
+    <div class="page-head">
+      <div class="page-title">Dashboard</div>
+      <div class="head-btn-wrapper"></div>
+    </div>
+    <div class="page-body">
+      <div class="page-body custom-card map-visualization-content">
+        <div class="row-full row-gap-4 mt-0 mb-1">
+          <div class="map-filter">
+            <mat-form-field>
+              <mat-label>Select Area</mat-label>
+              <mat-select
+                (selectionChange)="getFilterData()"
+                formControlName="area"
+                multiple
+              >
+                @if(!areaList){
+                <mat-option>No option</mat-option>
+                } @for (area of areaList; track area) { @if(area.AreaName !=
+                null){
+                <mat-option value="{{ area.AreaName }}">{{
+                  area.AreaName
+                }}</mat-option>
+                } }
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field>
+              <mat-label>Select Date</mat-label>
+              <mat-select
+                (selectionChange)="getFilterData()"
+                formControlName="date"
+                multiple
+              >
+                @if(!dateList){
+                <mat-option>No option</mat-option>
+                } @for (date of dateList; track date) { @if(date.date != null){
+                <mat-option value="{{ date.date }}">{{
+                  date.date | date : "dd-MM-yyyy"
+                }}</mat-option>
+                } }
+              </mat-select>
+            </mat-form-field>
+            <button
+              class="theme-btn"
+              (click)="clearFilter()"
+              matTooltip="Clear Filter"
+            >
+              <mat-icon> clear_all</mat-icon>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="row-full row-gap-4 mt-0 mb-0">
+        <div class="col-12 col-md-6 col-lg-6">
+          <div class="graph-card">
+            <h4>Risk Details Area Wise</h4>
+            @if(isNoBarChart){
+            <span>No Data.</span>
+            } @if(areaData && areaData.length > 0){
+            <app-bar-chart [chartData]="areaData"></app-bar-chart>
+            }
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-6">
+          <div class="graph-card">
+            <h4>Risk Details by Area</h4>
+            <div class="radio-buttons">
+              <mat-radio-group
+                aria-label="Select an option"
+                formControlName="risk"
+                (change)="onRiskTypeChange()"
+              >
+                @for (riskType of riskTypess; track riskType) {
+                <mat-radio-button [value]="riskType.value">{{
+                  riskType.label
+                }}</mat-radio-button>
+                }
+              </mat-radio-group>
+            </div>
+            @if(isNoAreaRiskChart){
+            <span>No Data.</span>
+            } @if(areaRiskData && areaRiskData.length > 0){
+            <app-timeline-chart [chartData]="areaRiskData"></app-timeline-chart>
+            }
+          </div>
+        </div>
+        <div class="col-12 col-md-6">
+          <div class="graph-card">
+            <h4>Risk Details Area and Date Wise</h4>
+            <div class="risk-radio">
+              <mat-radio-group
+                class="example-radio-group"
+                formControlName="risk"
+              >
+                @for (risk of riskTypes; track risk) {
+                <mat-radio-button
+                  class="example-radio-button"
+                  [value]="risk.name"
+                  (change)="getHeatmapData($event)"
+                >
+                  {{ risk.value }}
+                </mat-radio-button>
+                }
+              </mat-radio-group>
+            </div>
+
+            @if(isNoHeatMapChart){
+            <span>No Data.</span>
+            } @if(heatmapData && heatmapData.length > 0){
+            <app-heatmap-chart [chartData]="heatmapData"></app-heatmap-chart>
+            }
+          </div>
+        </div>
+      </div>
+      <div class="row-full row-gap-4 mt-0">
+        <div class="col-12 col-md-12">
+          <div class="graph-card">
+            <div class="table-responsive">
+              <app-data-table
+                [tableData]="tableData"
+                [columns]="displayedColumns"
+                [paginationLength]="totalItems"
+                (paramsChange)="onParamsChange($event)"
+              ></app-data-table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,76 @@
+
+
+<!-- <h2 mat-dialog-title>{{data.FileName}}</h2>
+<button mat-button mat-dialog-close><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" class="bi bi-x-circle" viewBox="0 0 16 16">
+    <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/>
+    <path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708"/>
+  </svg></button> -->
+
+  <mat-toolbar class="mat-accent">
+    <mat-toolbar-row fxFlex fxLayout="row" fxLayoutAlign="space-between center">
+        <span class="title dialog-title">{{data.FileName}}</span>
+        <button mat-icon-button aria-label="Close dialog"  mat-dialog-close>
+            <mat-icon>close</mat-icon>
+        </button>
+    </mat-toolbar-row>
+</mat-toolbar>
+    <mat-dialog-content class="mat-typography">
+    <mat-form-field>
+        <mat-label>Search</mat-label>
+        <input  matInput (keyup)="applyFilter($event)" placeholder="Search..." />
+    </mat-form-field>
+      
+      <div class="table-responsive">
+        <table
+        mat-table
+        [dataSource]="dataSource"
+        class="mat-elevation-z8 demo-table table list-table"
+        matSort
+        (matSortChange)="onSortChange($event)"
+      >
+        @for(col of displayedColumns;track col){
+        <ng-container matColumnDef="{{ col }}">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>
+            {{ getColumnName(col) }}
+          </th>
+          <td mat-cell *matCellDef="let element">
+            @if(col == 'date'){
+            <span>{{ element[col] | date : "dd-MM-yyyy h:mm a" }} </span>
+            }
+            @if(col == 'CombinedRisk' || col == 'IgnitionRisk' ||  col == 'ConfidenceCombinedRisk' || col == 'SpreadRisk' || col == 'EviRisk' ||
+              col == 'FwiRisk' || col == 'PopulationRisk' || col == 'NdmiRisk' || col == 'ModisNdviRisk' ||
+              col == 'TempRisk' || col == 'PrecipRisk' || col == 'VegSusceptibilityRisk' || col == 'TwiRisk' || col == 'NdviRisk'){
+                  <span [ngClass]="{'text-high' : (element[col] <= 1 && element[col] >= 0.6) , 
+                                    'text-medium' : (element[col] < 0.6 && element[col] >= 0.3) ,
+                                    'text-low' : element[col] < 0.3 && element[col] >= 0}">{{ element[col] }} </span>               
+            } 
+            
+            @if(col != 'date' && col != 'CombinedRisk' && col != 'ConfidenceCombinedRisk' && col != 'IgnitionRisk' && col != 'SpreadRisk' && col != 'EviRisk' &&
+                col != 'FwiRisk' && col != 'PopulationRisk' && col != 'NdmiRisk' && col != 'ModisNdviRisk' &&
+                col != 'TempRisk' && col != 'PrecipRisk' && col != 'VegSusceptibilityRisk' && col != 'TwiRisk' && col != 'NdviRisk'){
+                  <span >{{ element[col] }} </span>
+            }
+
+          </td>
+        </ng-container>
+        }
+        <tr class="mat-row" *matNoDataRow>
+          <td class="mat-cell text-center" [attr.colspan]="displayedColumns.length">No data found</td>
+        </tr>
+        <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+        </table>
+      
+      </div>
+      <mat-paginator
+        [length]="totalItems"
+        [pageSize]="10"
+        [pageSizeOptions]="[5, 10, 25, 100]"
+        (page)="onPageChange($event)"
+        showFirstLastButtons
+      ></mat-paginator>
+      
+</mat-dialog-content>
+
+
+  

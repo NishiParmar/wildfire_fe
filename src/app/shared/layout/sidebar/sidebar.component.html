@@ -1,0 +1,26 @@
+
+<div id="sidebarMenu" class="sidebar sidebar-main d-block collapse" [ngClass]="{'close': isToggle}">
+    <!-- <div class="sidebar-close-icon" (click)="toggleSideNav()">
+        <img src="img/icons/Menu-toggle-icon.svg" alt="sidebar-close" />
+    </div> -->
+    <div class="admin-logo">
+       <h4>Wildfire Risk Assessment</h4>
+        <!-- <div class="sidebar-toggle-icon" (click)="toggleSideNav()">
+            <img src="img/icons/Menu-toggle-icon.svg" alt="sidebar-toggle" />
+        </div> -->
+    </div>
+    <div class="sidebar-content position-sticky">
+
+        <ul class="nav flex-column">
+            @for (obj of sideNav; track obj; let i = $index) {
+                <li class="nav-item">
+                    <a class="nav-link" [routerLink]="obj.navigation" [ngClass]="{'active' : obj.navigation == selected }" (click)="assignRoute(obj.navigation)">
+                       {{obj.name}}
+                    </a>
+                </li>
+            }
+           
+           
+        </ul>
+    </div>
+</div>

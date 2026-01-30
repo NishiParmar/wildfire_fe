@@ -1,0 +1,37 @@
+button.mat-mdc-menu-trigger {
+    background: transparent;
+    border: unset;
+    cursor: pointer;
+}
+.user-dropdown {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	.u-info {
+		h4 {
+			margin: 0;
+			color: #6C757D;
+			font-size: 16px;
+			font-weight: 500;
+			line-height: 19.36px;
+		}
+	}
+	.u-img {
+		height: 46px;
+		width: 46px;
+		border-radius: 50%;
+		overflow: hidden;
+		border: 2px solid #1a89de;
+		@media(max-width:991px) {
+			height: 35px;
+			width: 35px;
+		}
+		img {
+			height: 100%;
+			width: 100%;
+			object-fit: cover;
+			// border: 2px solid #EBEEF2;
+			border-radius: 50%;
+		}
+	}
+}

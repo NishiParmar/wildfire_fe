@@ -1,0 +1,85 @@
+.demo-table {
+    width: 100%;
+  }
+  
+  .demo-button-container {
+    padding-bottom: 16px;
+  }
+  
+  .demo-button + .demo-button {
+    margin-left: 8px;
+  }
+
+
+
+::ng-deep.upload-csv-wrapper app-upload-file {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+::ng-deep.upload-csv-wrapper ngx-dropzone > svg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin-top: -15px;
+}
+
+::ng-deep.upload-csv-wrapper ngx-dropzone {
+    position: relative;
+    background: #fff !important;
+    border: 2px dashed #DDDFE8 !important;
+    width: 100%;
+    max-width: 525px;
+}
+
+::ng-deep.upload-csv-wrapper ngx-dropzone-label {
+    margin-top: 30px !important;
+}
+
+::ng-deep.upload-csv-wrapper ngx-dropzone-preview ngx-dropzone-label {
+    margin-top: 10px !important;
+}
+
+.upload-csv-wrapper {
+    // max-width: 525px;
+}
+
+::ng-deep.upload-csv-wrapper ngx-dropzone-preview {
+    max-width: 100% !important;
+    width: 100%;
+    z-index: 1;
+    height: 150px !important;
+}
+
+::ng-deep.upload-csv-wrapper ngx-dropzone-preview ngx-dropzone-remove-badge {
+    background: #ff000c80;
+}
+
+
+::ng-deep.theme-btn {
+    background: #1a89de;
+    padding: 13px 30px;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 22px;
+    text-align: center;
+    color: #fff;
+    text-decoration: none;
+    border: 1px solid #1a89de;
+    cursor: pointer;
+}
+::ng-deep.theme-btn:hover {
+    background: #fff;
+    color: #1a89de;
+}
+
+::ng-deep.upload-csv-btn  p {
+    margin: 12px 0 0 0;
+    font-size: 14px;
+    opacity: 0.7;
+}
+.table-responsive{
+    max-width: calc(100% - 40px);
+}

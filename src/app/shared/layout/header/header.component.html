@@ -1,0 +1,48 @@
+<nav class="header-navigation navbar navbar-expand">
+  <div class="collapse navbar-collapse" id="">
+    <form class="d-flex header-search">
+      <!-- <div class="icon-search" type="submit">
+                <img src="img/icons/search-icon.svg" alt="search-icon" />
+            </div> -->
+      <!-- <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"> -->
+    </form>
+    <!-- <ul class="navbar-nav ms-auto">
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" [matMenuTriggerFor]="menu"  role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <div class="user-dropdown">
+                        <div class="u-info d-none d-sm-block">
+                            <h4>
+                                Jane Doe
+                            </h4>
+                        </div>
+                        <div class="u-img">
+                            <img src="img/user-avtar.jpg" alt="u-img" />
+                        </div>
+                        <div class="u-dropdown-arrow">
+                            <img src="img/icons/expand_less_Deactive.svg" />
+                        </div>
+                    </div>
+                </a>
+            </li>
+        </ul> -->
+    <button [matMenuTriggerFor]="menu">
+      <div class="user-dropdown">
+        <div class="u-info d-none d-sm-block">
+          <h4>{{ firstname }} {{ lastname }}</h4>
+        </div>
+        <div class="u-img">
+          <img
+            src="https://avatar.iran.liara.run/username?username={{
+              firstname
+            }}+{{ lastname }}"
+            alt="u-img"
+          />
+        </div>
+      </div>
+    </button>
+    <mat-menu #menu="matMenu">
+      <!-- <button mat-menu-item >Profile</button> -->
+      <button mat-menu-item (click)="Logout()">Logout</button>
+    </mat-menu>
+  </div>
+</nav>

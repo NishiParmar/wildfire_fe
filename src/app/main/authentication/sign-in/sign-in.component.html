@@ -1,0 +1,63 @@
+
+<div class="login-main">
+    <div class="col-12">
+        <div class="login-wrapper">
+         <form>
+            <div class="row">
+             <div class="col-12">
+                 <div class="login-header">
+                     <div class="logo mb-4">Wildfire Risk Assessment</div>
+                     <h4>Login</h4>
+                     <!-- <p>Don't have an account?<a href="#">Sign up</a></p> -->
+                 </div>
+             </div>
+            </div>    
+            <form [formGroup]="loginForm">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="form-group">
+                           <mat-form-field appearance="outline" class="w-100">
+                               <mat-label>Email</mat-label>
+                               <mat-icon matSuffix class="secondary-text">mail</mat-icon>
+                               <input matInput placeholder="Enter Email" name="email" formControlName="email"/>
+                               <!-- <mat-error *ngIf="
+                                       isSubmit &&
+                                       form.controls.Rationale.hasError(
+                                           'required'
+                                       )
+                                   ">
+                                   Please enter valid or
+                                   appropriate data</mat-error> -->
+                           </mat-form-field>
+                        </div>
+                    </div>
+            
+                    <div class="col-12">
+                        <div class="form-group">
+                           <mat-form-field appearance="outline" class="w-100">
+                               <mat-label>Password</mat-label>
+                               <mat-icon matSuffix class="secondary-text">lock</mat-icon>
+                               <input matInput placeholder="Enter Password" type="password" name="password" formControlName="password"/>
+                               <!-- <mat-error *ngIf="
+                                       isSubmit &&
+                                       form.controls.Rationale.hasError(
+                                           'required'
+                                       )
+                                   ">
+                                   Please enter valid or
+                                   appropriate data</mat-error> -->
+                           </mat-form-field>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-group">
+                            <button class="theme-btn" type="button" (click)="Login()" [disabled]="loginForm.invalid">Login</button>
+                        </div>
+                    </div>
+                </div>
+            </form>       
+           
+         </form>
+        </div>
+     </div>
+</div>

@@ -1,0 +1,64 @@
+<div class="page-content">
+  <div class="page-head">
+      <div class="page-title">
+        Map Visualization 
+      </div>
+      <div class="head-btn-wrapper">
+          
+      </div>
+  </div>
+  <div class="page-body custom-card map-visualization-content">
+    <form [formGroup]="mapForm">
+      <div class="row-full row-gap-4 mt-0 mb-1">
+        <div class="map-filter">
+          <mat-form-field>
+            <mat-label>Select Area</mat-label>
+            <mat-select (selectionChange)="getFilteredData()" formControlName="area" multiple>
+              @if(!areaList){
+                <mat-option>No option</mat-option>
+              }
+              @for (area of areaList; track area) { 
+                @if(area.AreaName != null){
+                  <mat-option value="{{area.AreaName}}">{{area.AreaName}}</mat-option>
+                }
+                
+              } 
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field>
+            <mat-label>Select Date</mat-label>
+            <mat-select (selectionChange)="getFilteredData()" formControlName="date" multiple>
+              @if(!dateList){
+                <mat-option>No option</mat-option>
+              }
+              @for (date of dateList; track date) { 
+                @if(date.date != null){
+                  <mat-option value="{{date.date}}">{{date.date | date :"dd-MM-yyyy" }}</mat-option>
+                }
+              } 
+            </mat-select>
+          </mat-form-field>
+            <button  class="theme-btn" (click)="clearFilter()" matTooltip="Clear Filter">	<mat-icon> clear_all</mat-icon></button>
+        </div>
+      </div>
+    </form>
+    <div class="row-full row-gap-4 mt-0">
+      <div class="col-12 col-md-12 map-wrapper">
+        <div class="map" id="map" style="height: 550px; width: 100%;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+       
+
+
+  
+  

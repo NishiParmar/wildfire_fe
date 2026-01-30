@@ -1,0 +1,31 @@
+<div class="page-content">
+  <div class="page-head">
+    <div class="page-title">CSV Upload</div>
+    <div class="head-btn-wrapper"></div>
+  </div>
+  <div class="page-body">
+    <div class="row row-gap-4 mt-0 mb-4">
+      <div class="col-12 col-md-12">
+        <div class="upload-csv-wrapper custom-card">
+          <app-upload-file
+            (CSVdata)="uploadCSV($event)"
+            [isUpload]="isUpload"
+          ></app-upload-file>
+        </div>
+      </div>
+     </div>
+     <div class="row row-gap-4 mt-0 mb-4"> 
+        <div class="col-12 col-md-12">
+          <div class="table-responsive custom-card mt-4">
+            <app-data-table
+              [tableData]="FileLogs"
+              [columns]="displayedColumns"
+              [paginationLength]="totalItems"
+              (paramsChange)="onParamsChange($event)"
+              (deleteFile)="confirmDelete($event)"
+            ></app-data-table>
+          </div>
+        </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,38 @@
+::ng-deep .mat-mdc-dialog-container .mat-mdc-dialog-title {
+    font-size: 20px;
+}
+
+
+button[mat-dialog-close] {
+    position: absolute;
+    right: 32px;
+    top: 32px;
+    border: unset;
+    padding: 0px;
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    line-height: 1;
+    font-size: 13px;
+    text-align: center;
+    cursor: pointer;
+    outline: 0;
+    background: unset;
+    color: #fff;
+}
+
+::ng-deep mat-toolbar.mat-toolbar {
+    background: #1A89DE;
+    color: #fff;
+    min-height: unset;
+}
+
+::ng-deep mat-toolbar-row.mat-toolbar-row {
+    background: #1A89DE;
+    padding: 10px;
+    height: auto;
+}
+
+::ng-deep .mat-mdc-dialog-surface.mdc-dialog__surface {
+    padding: 20px !important;
+}
